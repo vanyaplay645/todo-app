@@ -3,10 +3,15 @@ todo-app — простое консольное приложение для у�
 """
 
 
+def add_task(tasks, text):
+    tasks.append({"text": text, "done": False})
+    return tasks
+
+
 def main():
     tasks = []
-    print("TODO app v0.1")
-    # здесь будут вызываться команды
+    add_task(tasks, "Купить молоко")
+    print("TODO app v0.1:", tasks)
 
 
 if __name__ == "__main__":
