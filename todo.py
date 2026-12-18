@@ -18,10 +18,20 @@ def list_tasks(tasks):
     return tasks
 
 
+def mark_done(tasks, index):
+    """Отмечает задачу по 1-based индексу как выполненную."""
+    if 1 <= index <= len(tasks):
+        tasks[index - 1]["done"] = True
+    else:
+        print(f"Задачи с номером {index} нет.")
+    return tasks
+
+
 def main():
     tasks = []
     add_task(tasks, "Купить молоко")
     add_task(tasks, "Сделать лабу")
+    mark_done(tasks, 1)
     list_tasks(tasks)
 
 
